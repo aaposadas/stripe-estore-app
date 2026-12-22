@@ -1,9 +1,10 @@
 # Andrew's Catfe ☕🐱
 
-A modern, full-stack e-commerce platform for a cat-themed cafe, built with SvelteKit 5, Stripe payments, and PostgreSQL.
+A personal full-stack e-commerce demo for a cat-themed cafe, built with SvelteKit 2, Svelte 5, Stripe and PostgreSQL. The project explores guest checkout, account-based order history and payment-event integrations.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![SvelteKit](https://img.shields.io/badge/SvelteKit-5.0-FF3E00?logo=svelte)
+**Hosted demo temporarily unavailable; use the local Stripe test-mode setup below.** [Portfolio](https://andrew-posadas.dev/projects)
+
+![SvelteKit](https://img.shields.io/badge/SvelteKit-2-FF3E00?logo=svelte)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?logo=typescript)
 
 ## ✨ Features
@@ -16,7 +17,7 @@ A modern, full-stack e-commerce platform for a cat-themed cafe, built with Svelt
 
 ### Payments & Checkout
 - 💳 **Stripe Integration** - Secure payment processing with custom checkout
-- 🔒 **PCI Compliant** - Card details handled securely by Stripe Elements
+- 🔒 **Stripe Elements** - Card details handled by Stripe-hosted payment components
 - 📧 **Guest Checkout** - No account required to make purchases
 - 🧾 **Email Receipts** - Automatic receipt delivery via Stripe
 
@@ -34,7 +35,7 @@ A modern, full-stack e-commerce platform for a cat-themed cafe, built with Svelt
 ## 🛠️ Tech Stack
 
 ### Frontend
-- **[SvelteKit 5](https://kit.svelte.dev/)** - Full-stack framework with runes mode
+- **[SvelteKit 2](https://kit.svelte.dev/)** - Full-stack framework
 - **[TailwindCSS](https://tailwindcss.com/)** - Utility-first CSS framework
 - **[Svelte 5](https://svelte.dev/)** - Reactive UI framework with latest runes API
 
@@ -51,7 +52,7 @@ A modern, full-stack e-commerce platform for a cat-themed cafe, built with Svelt
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ and npm
+- Node.js 22.12+ and npm (Vite 7 requirement; see [Vite documentation](https://v7.vite.dev/guide/))
 - PostgreSQL database (or Supabase account)
 - Stripe account
 
@@ -59,8 +60,8 @@ A modern, full-stack e-commerce platform for a cat-themed cafe, built with Svelt
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/e-store-app.git
-   cd e-store-app
+   git clone https://github.com/aaposadas/stripe-estore-app.git
+   cd stripe-estore-app
    ```
 
 2. **Install dependencies**
@@ -131,7 +132,7 @@ A modern, full-stack e-commerce platform for a cat-themed cafe, built with Svelt
 ## 📁 Project Structure
 
 ```
-e-store-app/
+stripe-estore-app/
 ├── prisma/
 │   ├── schema.prisma          # Database schema
 │   └── migrations/            # Database migrations
@@ -245,6 +246,14 @@ model OrderItem {
 - **Decline:** `4000 0000 0000 0002`
 - Use any future expiry date, any CVC, any ZIP code
 
+## Troubleshooting
+
+- **Local startup or product-loading error:** check the configured PostgreSQL connection and whether migrations and product data have been set up.
+- **Checkout or webhook errors:** use Stripe test-mode credentials, confirm the signing secret and inspect test webhook delivery logs before retrying.
+- **Order history:** verify the authenticated session and associated order records.
+
+This is a portfolio demo, not a production storefront. Use test credentials and test payments when exploring the project.
+
 ## 🎯 Future Enhancements
 
 - [ ] Email confirmations (Resend/SendGrid)
@@ -261,7 +270,7 @@ model OrderItem {
 
 ## 👤 Author
 
-**Andrew Posdas**
+**Andrew Posadas**
 - GitHub: [@aaposadas](https://github.com/aaposadas)
 - LinkedIn: [Andrew Posadas](https://www.linkedin.com/in/andrew-posadas-644065142/)
 
@@ -273,4 +282,4 @@ model OrderItem {
 
 ---
 
-Built with ❤️ using SvelteKit 5
+Built with SvelteKit 2 and Svelte 5
